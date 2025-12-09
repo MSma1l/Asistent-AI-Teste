@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  ocr:
+    build: ./ocr
+    container_name: ocr_worker
+    volumes:
+      - ./shared:/data
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    container_name: api_worker
+    environment:
+      - OPENROUTER_API_KEY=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
+    volumes:
+      - ./shared:/data
+    depends_on:
+      - ocr
+    restart: unless-stopped

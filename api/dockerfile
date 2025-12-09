@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY api_worker.py /app/api_worker.py
+
+RUN pip install --no-cache-dir requests
+
+VOLUME ["/data"]
+
+ENV OPENROUTER_API_KEY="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"
+
+CMD ["python", "/app/api_worker.py"]

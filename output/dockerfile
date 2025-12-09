@@ -1,0 +1,13 @@
+FROM openjdk:17
+
+# creează directorul aplicației
+WORKDIR /app
+
+# copiem codul sursă
+COPY . .
+
+# compilăm codul
+RUN javac Main.java
+
+# pornim aplicația
+CMD ["java", "Main"]
